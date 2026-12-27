@@ -45,8 +45,10 @@ import math as _m
 _y,_p=-.4998,-.2445
 r("north:[[29.4,213.3,-619.5],[-44,100.5,-242.8],94.9,-.005]","north:[[285,261.8,-570],[%.1f,%.1f,%.1f],70,.001]"%(285+400*_m.sin(_y)*_m.cos(_p),261.8+400*_m.sin(_p),-570+400*_m.cos(_y)*_m.cos(_p)))
 
-i=s.index("tower(-253,-131,8,97,");j=s.index(";",i);s=s[:i]+"tower(-168,-76,8,97,"+s[i+len("tower(-253,-131,8,97,"):]
-r("blk(-216,-128,82,38,76,-.1,90);for(const [x,h,q] of[[-248,12,7],[-232,7,6],[-214,9,9],[-196,10,7],[-184,14,6]])box(x,TOP+76,-122,","blk(-138,-46,60,32,76,-.1,90);for(const [x,h,q] of[[-161,12,6],[-150,7,5],[-137,9,7],[-123,10,6],[-114,14,5]])box(x,TOP+76,-40,")
+i=s.index("tower(-253,-131,8,97,");j=s.index(";",i);k=s.index(")",i)+1
+# the slim tower and the battlemented block stand right behind the Astronomy tower: the north frame gives their direction, the broom and lake frames show no such block farther off
+s=s[:i]+"inn(new T.Matrix4().makeTranslation(6.4,262,-237.5).multiply(new T.Matrix4().makeScale(.5,.56,.5)).multiply(new T.Matrix4().makeTranslation(0,-TOP-97,0)),()=>{tower(0,0,8,97,"+s[i+len("tower(-253,-131,8,97,"):k]+"})"+s[k:]
+i=s.index("blk(-216,-128,82,38,76,-.1,90);");j=s.index("RG(-99,-170,",i);s=s[:i]+"inn(new T.Matrix4().makeTranslation(29,244.5,-217).multiply(new T.Matrix4().makeRotationY(-.78)).multiply(new T.Matrix4().makeScale(.52,.6,.56)).multiply(new T.Matrix4().makeTranslation(0,-TOP-76,0)),()=>{blk(0,0,68,46,76,0,200);for(const [x,h,q] of[[-26,12,6],[-15,7,5],[-2,9,7],[12,10,6],[21,14,5]])box(x,TOP+76,6,q,h,q,ST2)});"+s[j:]
 
 r("g=mix(LG[2],g,ss(1,1.9,hypot(a,b)))","const p=CR?[99,1,1]:nrd(x,z);g=mix(LG[2],g,max(ss(1,1.9,hypot(a,b)),p[2]<0&&p[0]<300?1:1-ss(20,40,p[0])))")
 s=s.replace("0x9fabb8:0x9a8a6c","0xbcc5cf:0x9a8a6c").replace("(j/m*2-1)*(6.2+.8*","(j/m*2-1)*(5+.8*")
@@ -69,7 +71,7 @@ r("big(62,-132,-.12,.94,astro,.86)","inn(new T.Matrix4().makeTranslation(62,TOP-
 r("tower(143,-248,7,50,","tower(146,-229,4.8,54,")
 i=s.index("winter:{top");j=s.index("fd:.00095",i);s=s[:j]+"fd:.0011"+s[j+9:]
 
-r("RG(-146,-134,1,.12,64,26,58,7,","RG(-92,-12,1,.12,56,26,58,7,")
+r("RG(-146,-134,1,.12,64,26,58,7,","inn(new T.Matrix4().makeTranslation(0,TOP*.55,0).multiply(new T.Matrix4().makeScale(1,.45,1)),()=>RG(-92,-12,1,.12,56,26,58,7,");i=s.index("()=>RG(-92,-12");j=s.index(";",i);s=s[:j]+")"+s[j:]
 
 r("g=mix(g,min(g,31),rv)","g=mix(g,min(g,nw?62:31),rv)")
 

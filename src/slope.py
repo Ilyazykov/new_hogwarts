@@ -1,10 +1,13 @@
 # v58: the slope before the fortress, an arcade and two turrets (north frame), the lake camera, woods on the right of the lawn, the house by the road apart, narrow windows
 # ---- north: a level field of snow lies before the fortress, as high as the foot of its wall
-r(" if(x>400&&x<830)g=lawnH(x,z,g);",""" if(!OLD&&!CR&&z<-200&&z>-620&&x>-210&&x<440){const k=NFK(x,z);if(k>0)g=mix(g,max(NFH(x,z),min(g,NFH(x,z)+26*(1-ss(0,34,sd(x,z,POL2))))),k)}
+r(" if(x>400&&x<830)g=lawnH(x,z,g);",""" if(!OLD&&!CR&&z<-200&&z>-620&&x>-210&&x<440){const k=NFK(x,z);if(k>0)g=mix(g,max(NFH(x,z),min(g,NFH(x,z)+26*(1-ss(0,34,sd(x,z,POL2))))),k);g=mix(g,max(g,MDH(x,z)),MDK(x,z))}
  if(x>400&&x<830)g=lawnH(x,z,g);""")
 r("function road(x,z){","""// the field: its height and where it lies; towards the road it stays below the carriageway
 const NFH=(x,z)=>{const p=nrd(x,z);return min(mix(68,137,ss(-130,105,x))+7*(fbm(x/46+2,z/46)-.45)-7*ss(60,190,sd(x,z,POL2)),p[1]-5+max(0,p[0]-40)*.25)},
  NFK=(x,z)=>{if(z>-200||z<-620||x<-210||x>440)return 0;const D=sd(x,z,POL2),p=nrd(x,z);if(D<0||p[2]>0&&p[0]<1e8)return 0;return ss(0,16,D)*ss(-610,-440,z)*ss(14,44,p[0])*ss(-205,-130,x)*(1-ss(-285,-235,z)*(1-ss(40,75,x)))*ss(13,42,brd(x,z))};
+// the rocky mound under the battlemented block behind the Astronomy tower
+const MDH=(x,z)=>168-.42*max(0,(x-29)*.7-(z+252)*.71-22)+9*(fbm(x/15,z/15)-.5),
+ MDK=(x,z)=>{const a=(x-29)*.71+(z+252)*.7,b=(x-29)*.7-(z+252)*.71;return(1-ss(34,86,abs(a+14)))*(1-ss(40,92,b))*ss(0,12,sd(x,z,POL2))};
 function road(x,z){""")
 # rocks and snow in a finer mesh over the ground; the zones are given by their places in the north frame (picture 1500 wide)
 r("const lampM=new T.MeshBasicMaterial();","""{const q=seed,RZ=[[120,560,190,105],[285,470,90,75],[270,620,110,75],[500,500,95,60],[560,580,75,28],[690,500,60,22],[675,582,34,16],[622,614,24,12],[795,572,20,12],[930,372,130,42],[1090,425,150,34],[1210,440,130,30],[1240,540,130,45],[1210,610,90,34],[1330,330,80,26],[430,480,60,70]],
@@ -31,10 +34,13 @@ s=s[:j+1]+"""{const put=(to,g,w)=>{['stone','roof'].forEach((k,i)=>{if(!g[i].len
  put(HOUSE,HB.g,HB.w);S.add(HOUSE);
  // north frame: the long range with a tall arcade between the Astronomy tower and the battlemented block, and two pale turrets where the road begins
  for(let i=0;i<2*(HB.w[0].length+HB.w[1].length);i++)rnd();const q=seed,o=[G.stone,G.roof,win.lit,win.dark],n=o.map(a=>a.length);
- {const a=[44,-186],b=[-106,-120],L=hypot(b[0]-a[0],b[1]-a[1]),an=-atan2(b[1]-a[1],b[0]-a[0]),t=TOP+68,wd=17;inn(at((a[0]+b[0])/2,0,(a[1]+b[1])/2,an),()=>{box(0,TOP-30,0,L,98,wd,ST2);box(0,t-1,0,L,1.8,wd+2,ST3);add('roof',new T.CylinderGeometry(.5,1,1,4,1).rotateY(PI/4).scale(L/1.414,7,(wd+1)/1.414),SL,at(0,t+4,0));
-  for(const s of[-1,1]){for(let i=0;i<20;i++){const x=(i-9.5)*L/20;box(x,t+.6,s*(wd/2+.4),L/20*.5,2.4,1.1,ST3)}
-   const N=13;for(let i=0;i<=N;i++){const x=(i/N-.5)*L;box(x,TOP-30,s*(wd/2+1.6),2.4,72,3.4,ST3);box(x,TOP+42,s*(wd/2+.9),1.8,18,1.8,ST3);if(i<N){const c=x+L/N/2;window_(c,TOP+8,s*(wd/2+.35),s>0?0:PI,L/N*.5,30,.12);for(const e of[-2.1,2.1])window_(c+e,TOP+49,s*(wd/2+.35),s>0?0:PI,2,8,.45)}}
-   box(0,TOP+43,s*(wd/2+.5),L,1.6,2.4,ST3)}})}
+ {const a=[60,-206],b=[37,-250],L=hypot(b[0]-a[0],b[1]-a[1]),an=-atan2(b[1]-a[1],b[0]-a[0]),t=TOP+88,wd=15;inn(at((a[0]+b[0])/2,0,(a[1]+b[1])/2,an),()=>{box(0,TOP-70,0,L,158,wd,ST2);box(0,t-1,0,L,1.8,wd+2,ST3);add('roof',new T.CylinderGeometry(.5,1,1,4,1).rotateY(PI/4).scale(L/1.414,7,(wd+1)/1.414),SL,at(0,t+4,0));
+  for(const s of[-1,1]){for(let i=0;i<11;i++){const x=(i-5)*L/11;box(x,t+.6,s*(wd/2+.4),L/11*.5,2.4,1.1,ST3)}
+   const N=6;for(let i=0;i<=N;i++){const x=(i/N-.5)*L;box(x,TOP-70,s*(wd/2+1.2),1.7,132,2.6,ST3);box(x,TOP+62,s*(wd/2+.9),1.4,18,1.6,ST3);if(i<N){const c=x+L/N/2;window_(c,TOP+28,s*(wd/2+.35),s>0?0:PI,L/N*.5,30,.12);for(const e of[-1.5,1.5])window_(c+e,TOP+69,s*(wd/2+.35),s>0?0:PI,1.5,8,.45)}}
+   box(0,TOP+63,s*(wd/2+.5),L,1.6,2.4,ST3)}})}
+ // terraces under the block: two broken retaining walls with buttresses and arches
+ inn(at(29,0,-252,-.78),()=>{for(const [x,f,w,t] of[[0,-19,50,206],[-6,-28,66,184]]){const n=floor(w/4),d=-12-f;box(x,70,f+d/2,w,t-70,d,0x7d766a);for(let i=0;i<n;i++){const k=h2(i,t);if(k>.3)box(x+(i+.5-n/2)*w/n,t,f+.8,w/n*(k>.6?1:.6),1+7*k*k,1.6,0x857d70)}
+  for(let i=0;i<=6;i++)box(x+(i/6-.5)*w,70,f-1,2.4,t-76-8*h2(i,t+1),3,0x857d70);for(let i=0;i<6;i++)window_(x+((i+.5)/6-.5)*w,t-19,f-.35,PI,4.2,11,h2(i,t+2)<.4?1:0)}});
  for(const [x,z,h] of[[258,-60,44],[250,-56,42]])tower(x,z,4,h-5,{roof:'cone',rh:17,deep:10,c:0xc2b8a2,n:12,step:15});
  const e=o.map((a,i)=>a.splice(n[i]));put(S,[e[0],e[1]],[e[2],e[3]]);seed=q}
 """+s[j+1:]

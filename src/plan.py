@@ -57,3 +57,7 @@ r("map:'plan',","map:'plan',top:'plan',")
 r("RG(-268,96,.2,1,34,18,9,9,{deep:40});","drop(()=>RG(-268,96,.2,1,34,18,9,9,{deep:40}));")
 r("gnd:0x3a2a1c,hi:3,fog:0x2a2725","gnd:0x3a2a1c,hi:2.1,dark:[.012,.012,.013],fog:0x2a2725")
 r("frame(hv);\nconst calm","frame(hv);if(hv==='top')points(true);\nconst calm")
+# ---- fewer houses in the middle: no frame shows the small ones between the long ranges, nor those that stood inside one another; the random numbers go on as before
+r("function range(cx,cz,len,wid,ang,h,rh,o={}){","const GONE=new Set(['88,-212','26,-190','-14,-196','2,-120','-88,-122','-92,-190','20,-68','48,-88','128,-234','186,-172','-60,-30','-92,-12','-99,-170','-60,-150']);\nfunction range(cx,cz,...a){if(GONE.has(cx+','+cz))drop(()=>range1(cx,cz,...a));else range1(cx,cz,...a)}\nfunction range1(cx,cz,len,wid,ang,h,rh,o={}){")
+# ruins belong to the slope: the pieces that fell inside the walls are left out
+r("ruin2=(p,y,h,w)=>o(p.map(nmap),y,h*.8,w)","ruin2=(p,y,h,w)=>{const P=p.map(nmap);for(let i=1;i<P.length;i++)if(sd(...P[i-1])>-6&&sd(...P[i])>-6)o([P[i-1],P[i]],y,h*.8,w)}")

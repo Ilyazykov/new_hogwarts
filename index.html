@@ -257,7 +257,9 @@ function sq(mx,my,w,h,o={}){inn(at(X(mx),0,Z(my),o.a||0),()=>{const b=TOP-(o.dee
  for(let i=-1.5;i<2;i++)for(const s of[-1,1]){box(i*w/4,t,s*w/2,w*.13,3,1.2,ST3);box(s*w/2,t,i*w/4,1.2,3,w*.13,ST3)}
  if(o.bell){cyl(0,t,0,w*.3,w*.25,8,8,ST);for(let i=0;i<8;i++){const a=(i+.5)/8*2*PI;window_(sin(a)*w*.28,t+1.5,cos(a)*w*.28,a,1.7,5,1);pin(sin(a)*w*.3,t+6,cos(a)*w*.3,.7,6)}add('stone',new T.ConeGeometry(w*.24,15,8),ST2,at(0,t+15,0));box(0,b,0,w*1.12,TOP+46-b,w*1.12,ST);box(0,TOP+45,0,w*1.2,2,w*1.2,ST3)}else if(o.roof)add('roof',new T.ConeGeometry(w*.62,o.roof,4,1,true).rotateY(PI/4),SL,at(0,t+o.roof/2,0))})}
 // gabled range along local x
-function range(cx,cz,len,wid,ang,h,rh,o={}){inn(at(cx,0,cz,ang),()=>{const b=TOP-(o.deep||30),y=TOP;box(0,b,0,len,y+h-b,wid,o.c||ST);
+const GONE=new Set(['88,-212','26,-190','-14,-196','2,-120','-88,-122','-92,-190','20,-68','48,-88','128,-234','186,-172','-60,-30','-92,-12','-99,-170','-60,-150']);
+function range(cx,cz,...a){if(GONE.has(cx+','+cz))drop(()=>range1(cx,cz,...a));else range1(cx,cz,...a)}
+function range1(cx,cz,len,wid,ang,h,rh,o={}){inn(at(cx,0,cz,ang),()=>{const b=TOP-(o.deep||30),y=TOP;box(0,b,0,len,y+h-b,wid,o.c||ST);
  const s=new T.Shape([[-wid/2,0],[wid/2,0],[0,rh]].map(p=>new T.Vector2(...p)));
  add('stone',new T.ExtrudeGeometry(s,{depth:len,bevelEnabled:false}).rotateY(PI/2),o.c||ST,at(-len/2,y+h,0));
  const sl=hypot(wid/2+1.5,rh+1.5),an=atan2(rh,wid/2);for(const k of[-1,1]){const g=new T.BoxGeometry(len+1,1,sl);g.rotateX(k*an);add('roof',g,o.rc||SL,at(0,y+h+rh/2+.4,k*wid/4))}
@@ -402,7 +404,7 @@ const ruin=(p,y0,h,w=4)=>{for(let i=1;i<p.length;i++){const a=p[i-1],b=p[i],L=hy
 const nmap=(()=>{const fr=(c,a,p,h)=>({c,d:[sin(a)*cos(p),sin(p),cos(a)*cos(p)],r:[-cos(a),0,sin(a)],u:[-sin(a)*sin(p),cos(p),-cos(a)*sin(p)],f:1/Math.tan(h/2)}),dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],A=fr([29.4,213.3,-619.5],-.1924,-.2852,1.6563),B=fr(NC,NC[3],NC[4],NC[5]);
  return([x,z])=>{const v=[x-A.c[0],Hx(x,z)-A.c[1],z-A.c[2]],w=dt(v,A.d),X=dt(v,A.r)/w*A.f/B.f,Y=dt(v,A.u)/w*A.f/B.f,q=[0,1,2].map(i=>B.d[i]+B.r[i]*X+B.u[i]*Y);for(let t=60;t<600;t+=1.5){const a=B.c[0]+q[0]*t,b=B.c[2]+q[2]*t;if(B.c[1]+q[1]*t<H(a,b))return[a,b]}return[x,z]}})();
 {const o=ruin;drop(()=>{ruin([[-58,-236],[-78,-256],[-104,-262],[-122,-250]],0,20);ruin([[-118,-246],[-136,-272],[-168,-278],[-188,-258],[-184,-236]],0,26);ruin([[-150,-278],[-154,-298],[-186,-302],[-214,-282],[-240,-272]],0,18);ruin([[-96,-262],[-100,-284],[-122,-292]],0,12);ruin([[-204,-240],[-214,-262]],0,30);
-});const q=seed;const ruin2=(p,y,h,w)=>o(p.map(nmap),y,h*.8,w);ruin2([[-58,-236],[-78,-256],[-104,-262],[-122,-250]],0,20);ruin2([[-118,-246],[-136,-272],[-168,-278],[-188,-258],[-184,-236]],0,26);ruin2([[-150,-278],[-154,-298],[-186,-302],[-214,-282],[-240,-272]],0,18);ruin2([[-96,-262],[-100,-284],[-122,-292]],0,12);ruin2([[-204,-240],[-214,-262]],0,30);
+});const q=seed;const ruin2=(p,y,h,w)=>{const P=p.map(nmap);for(let i=1;i<P.length;i++)if(sd(...P[i-1])>-6&&sd(...P[i])>-6)o([P[i-1],P[i]],y,h*.8,w)};ruin2([[-58,-236],[-78,-256],[-104,-262],[-122,-250]],0,20);ruin2([[-118,-246],[-136,-272],[-168,-278],[-188,-258],[-184,-236]],0,26);ruin2([[-150,-278],[-154,-298],[-186,-302],[-214,-282],[-240,-272]],0,18);ruin2([[-96,-262],[-100,-284],[-122,-292]],0,12);ruin2([[-204,-240],[-214,-262]],0,30);
 seed=q}
 for(const [x,z,q,h] of[[-136,-272,6,30],[-186,-302,7,24],[-240,-272,8,20]]){const [a,b]=nmap([x,z]),y=H(a,b);tower(a,b,q*.8,h*.8,{y:y+2,deep:20,roof:'crenel',c:0x7a7369})}
 // ---- the stone bridge

@@ -4,6 +4,8 @@
 
 ## Как открыть
 
+Онлайн: https://ilyazykov.github.io/new_hogwarts/
+
 Открой `index.html` в браузере. Нужен интернет: three.js и шрифты грузятся из сети.
 
 ## Что где

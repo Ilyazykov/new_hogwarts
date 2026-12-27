@@ -1,3 +1,5 @@
 .DS_Store
 __pycache__/
 src/g1.mjs
+lab_*.html
+r_*.png

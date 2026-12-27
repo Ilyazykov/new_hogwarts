@@ -1,0 +1,3 @@
+# rv.sh mode-view out : render without interface, 1512x696
+sed 's/id="shot" hidden/id="shot" hidden style="display:none"/;s/<nav>/<nav style="display:none">/;s/<h1>Хогвартс<\/h1>//' ${SRC:-index.html} > lab_$2.html
+D=$(mktemp -d); "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --user-data-dir=$D --use-angle=metal --enable-gpu --hide-scrollbars --window-size=${3:-1512,696} --enable-logging=stderr --v=0 --virtual-time-budget=9000 --screenshot=$PWD/r_$2.png "file://$PWD/lab_$2.html#$1-x" 2>&1 | grep CONSOLE | cut -c1-300 | head -5 & P=$!; (sleep 50; pkill -f "$D") & wait $P

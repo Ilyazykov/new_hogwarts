@@ -1,0 +1,12 @@
+import {pr} from '../src/fam.mjs';
+const V={lawn:[[703.1,32,-84],[323.7,76.2,34.9],71.7,-.001,641],fly:[[653,56.8,-82],[550.6,11.2,-16.1],81.7,-.035,643]};
+const n=v=>{const l=Math.hypot(...v);return v.map(a=>a/l)},cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+export const Q={};for(const k in V){const [p,t,h,r]=V[k],d=t.map((v,i)=>v-p[i]);Q[k]=[...p,Math.atan2(d[0],d[2]),Math.atan2(d[1],Math.hypot(d[0],d[2])),h/57.29578,r]}
+export const px=(k,X)=>{const v=pr(Q[k],X);return[v[0]*2.576,v[1]*2.576+V[k][4]].map(Math.round)};
+export const ray=(k,x,y)=>{const [X,Y,Z,a,b,h,r]=Q[k],F=[Math.sin(a)*Math.cos(b),Math.sin(b),Math.cos(a)*Math.cos(b)],R0=n(cr(F,[0,1,0])),U0=cr(R0,F),c=Math.cos(r),s=Math.sin(r),R=R0.map((v,i)=>v*c+U0[i]*s),U=U0.map((v,i)=>v*c-R0[i]*s),k0=Math.tan(h/2)/1288;return n(F.map((v,i)=>v+R[i]*(x-1288)*k0-U[i]*(y-V[k][4])*k0))};
+export const at=(k,x,y,d)=>{const r=ray(k,x,y),m=d/Math.hypot(r[0],r[2]);return Q[k].slice(0,3).map((v,i)=>+(v+r[i]*m).toFixed(1))};
+const STP=[[482.7,25.5,-49.5],[435.3,42,-39.6],[419,50,-64],[345,60,-46],[312,77,-60]];
+if(process.argv[1].endsWith('/lawn.mjs')){for(const k in V)console.log(k,STP.map(p=>px(k,p).join()).join(' '));
+for(const [nm,a,b] of [['foot',[1557,935],[1885,400]],['nicheFoot',[1550,800],[1887,193]],['A',[1590,797],[1932,186]],['B',[1655,755],[2036,138]],['C',[1695,752],[2108,142]],['D',[1745,715],[2186,102]]]){const p=Q.lawn.slice(0,3),q=Q.fly.slice(0,3),u=ray('lawn',...a),v=ray('fly',...b),w=p.map((x,i)=>x-q[i]),B=dot(u,v),D=dot(u,w),E=dot(v,w),k=1-B*B,s=(B*E-D)/k,t=(E-B*D)/k;console.log(nm,p.map((x,i)=>x+u[i]*s|0).join(),q.map((x,i)=>x+v[i]*t|0).join(),'dist',s|0,t|0)}
+console.log('fly dir of lawn points at 270..330',[270,300].map(d=>[[1590,797],[1655,755],[1695,752],[1745,715]].map(a=>px('fly',at('lawn',...a,d)).join()).join(' ')))}
+if(process.argv[1].endsWith('/lawn.mjs')){console.log('---');for(const [n,x,y,d] of [['E',1860,660,283],['G',1806,644,303],['P1',1766,628,306],['P2',1712,636,307],['P3',1642,605,314],['doorL',1711,618,314],['doorR',1737,616,314],['hL',1637,604,322],['roofEaveL',1637,512,322],['eaveR',1737,478,314],['ridge',1737,430,320],['pavL',1155,583,350],['wallL',980,625,330],['wallM',1180,590,330],['wallR',1400,650,330]])console.log(n,at('lawn',x,y,d).join());for(const p of [[411,38,-42],[403,45,-52],[410,45.5,-61],[421,50.5,-70]])console.log(px('lawn',p).join(),px('fly',p).join())}

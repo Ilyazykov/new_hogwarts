@@ -1,0 +1,9 @@
+import {pr} from '../src/fam.mjs';import {bk,P,B} from './rays.mjs';
+const L=[[[217,275,-66],208,29,8],[[141,280,6],313,null,8],[[62,295,-192],551,5,10],[[-72,275,38],487,50,16],[[-138,226,-106],660,75,14],[[46,190,16],424,null,14]];
+const X=285,Z=-570;let b;for(let t=0;t<8;t++){let q=[X,262,Z,-.52,-.25,1.23,0];const cost=q=>{let s=((q[1]-260)/12)**2+(q[6]/.01)**2;for(const [p,x,y,w] of L){const v=pr(q,p);s+=((v[0]-x)/w)**2;if(y!==null)s+=((v[1]+231-y)/w/1.5)**2}return s};let c=cost(q);for(let i=0;i<12000;i++){const g=Math.exp(-i/2000),n=q.map((v,j)=>v+[0,30,0,.1,.1,.1,.01][j]*g*(Math.random()+Math.random()-1)),e=cost(n);if(e<c){c=e;q=n}}if(!b||c<b[1])b=[q,c]}
+const Q=b[0].map(v=>+v.toFixed(4)),f=p=>pr(Q,p).map((v,i)=>Math.round(v+(i?231:0))).join('/');console.log('NC',JSON.stringify(Q),'c',b[1].toFixed(0),L.map(l=>f(l[0])+'~'+l[1]).join(' '));
+const line=x=>339+(x-811)*.175;for(const [x,y] of [[158,207],[160,225],[158,245],[168,262],[162,282],[140,298],[100,315],[50,327],[5,337]]){let r=null;for(let Y=90;Y<170;Y++){const w=bk(Q,x,y,Y),v=P(B,w,232),e=Math.abs(v[1]-line(v[0]));if(!r||e<r[0])r=[e,w,v]}console.log('road',x,y,r[1].join(),'b'+r[2][0],'e'+r[0].toFixed(0),'| 150:',bk(Q,x,y,150).join(),'140:',bk(Q,x,y,140).join(),'130:',bk(Q,x,y,130).join())}
+for(const x of[240,245,250,255])console.log('CT',x,f([x,230,-188]),f([x,148,-188]));
+for(const Y of[140,147,154]){const a=bk(Q,303,288,Y),c=bk(Q,455,286,Y),nx=c[0]-a[0],nz=c[2]-a[2],k=Math.hypot(nx,nz)/Math.hypot(77,30),th=Math.atan2(nz,nx)-Math.atan2(30,-77)+2*Math.PI,cc=Math.cos(th),s=Math.sin(th);console.log('fort',Y,a.join(),c.join(),'k',k.toFixed(4),'th',th.toFixed(4),'org',(a[0]+k*(10*cc-24*s)).toFixed(1),(a[2]+k*(10*s+24*cc)).toFixed(1))}
+for(const [x,y] of [[697,343],[768,312],[857,312],[560,400],[300,430]])console.log('br',x,y,[60,75,90,105].map(Y=>Y+':'+bk(Q,x,y,Y).join()).join(' '));
+for(const p of [[153,226,-229],[160,226,-215],[165,226,-240]])console.log('cone',p.join(),f(p));

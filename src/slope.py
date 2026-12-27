@@ -70,3 +70,12 @@ r("if(z<-150&&nrd(x,z)[0]<8)col.set(0x9a917f)","if(inner&&z<-90&&x>262){const p=
 r("  for(let i=0;i<24;i++){const x=72+","  for(let i=0;i<150;i++){const p=1960+h2(i,91)*640,d=165+h2(i,93)*190,t=(p-1288)/1288*.7227,x=703-d*(.954+.299*t),z=-84+d*(.299-.954*t),k=1.5+1.1*h2(i,95);if(onLawn(x,z,10)||nrd(x,z)[0]<30||LV(x,z,14*k)||W[1].some(t=>t[3]>1.4&&hypot(t[0]-x,t[2]-z)<9))continue;W[i%6?1:0].push([x,H(x,z)-1.5,z,k])}\n  for(let i=0;i<260;i++){const x=118+h2(i,101)*150,z=286+h2(i,103)*70,y=H(x,z),k=.2+.5*h2(i,107)*h2(i,109);if(y<95||sd(x,z)<3||y+14*k>149||abs(cvu(x,z))<16&&cvv(x,z)>-70)continue;W[1].push([x,y-1.5,z,k])}\n  for(let i=0;i<24;i++){const x=72+")
 # ---- narrow tall windows: these cameras stand close to something, so they must not step back
 r("(k==='map'?1:1.45)","(['map','grot','green','fly','hut'].includes(k)?1:1.45)")
+# ---- broom frame: behind Ravenclaw the long roofs are low, and trees stand between them and the lake
+def low(a,k):
+    global s
+    assert s.count(a)==1,(s.count(a),a)
+    i=s.index(a);j=s.index(";",i)
+    s=s[:i]+"inn(new T.Matrix4().makeTranslation(0,TOP*%.2f,0).multiply(new T.Matrix4().makeScale(1,%.2f,1)),()=>"%(1-k,k)+s[i:j]+")"+s[j:]
+low("RG(-37,-80,-86,-236,",.52);low("RG(-50,-148,240,-220,",.6);low("RG(-199,-41,43,156,",.45)
+r("  [[fir,0,'fir'],[oak,1,'oak'],[bare,1,'bare']].forEach(","""  for(let i=0;i<26;i++){const x=-122-34*h2(i,91),z=-50-i*4.9-4*h2(i,93),y=H(x,z),top=182+15*h2(i,97);W[h2(i,99)<.2?0:1].push([x,y-1.5,z,min(3,(top-y)/14)])}
+  [[fir,0,'fir'],[oak,1,'oak'],[bare,1,'bare']].forEach(""")
